@@ -33,7 +33,7 @@ except ImportError:
 from message_ids import MESSAGE_ID_TO_NAME
 def _REX_nick(uid_str):
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
-    return "REX" + str(uid_str)[-7:].translate(sup)
+    return "GW_PRANTO" + str(uid_str)[-3:].translate(sup)
 
 # === inline protobuf_patch ===
 import sys, types as _types
@@ -2236,8 +2236,8 @@ class Config:
     }
 
     BRAND = "RG"
-    PASSWORD_PREFIX = "REX"
-    NICK_PREFIX = "REX"
+    PASSWORD_PREFIX = "GW_PRANTO"
+    NICK_PREFIX = "GW_PRANTO"
 
 
 # Regional IP pools for authentic MajorLogin registration
@@ -2417,10 +2417,11 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
         pass
 
 
-def generate_random_name(prefix: str = "REX") -> str:
-    clean_pfx = (prefix or "REX").strip().rstrip("_")
+def generate_random_name(prefix: str = "GW_PRANTO") -> str:
+    clean_pfx = (prefix or "GW_PRANTO").strip().rstrip("_")
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
-    suffix = "".join([str(__import__("random").randint(0,9)) for _ in range(7)]).translate(sup)
+    sfx_len = max(2, min(7, 12 - len(clean_pfx)))
+    suffix = "".join([str(__import__("random").randint(0,9)) for _ in range(sfx_len)]).translate(sup)
     return f"{clean_pfx}{suffix}"
 
 
@@ -2824,7 +2825,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "REX",
+        prefix: str = "GW_PRANTO",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -3062,7 +3063,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "REX",
+        prefix: str = "GW_PRANTO",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
@@ -3102,7 +3103,7 @@ if __name__ == "__main__":
     print("=" * 60)
     def _print_cb(msg):
         print(f"[*] {msg}")
-    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="REX", callback=_print_cb)
+    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="GW_PRANTO", callback=_print_cb)
     print(f"\\nCompleted! Generated {len(res)} accounts.")
     for r in res:
         print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
@@ -3377,7 +3378,7 @@ def _gen_veraddr():
     return Ver, Ob, LoginBp
 
 
-GEN_NAME_PREFIX = "REX"        #  naye accounts is prefix se banenge
+GEN_NAME_PREFIX = "GW_PRANTO"        #  naye accounts is prefix se banenge
 
 
 def _gen_name():
@@ -3565,12 +3566,12 @@ def _gen_one_account(ver, ob, host):
     Uid, Pwd, Sig = _gen_reg(ver)
     AccessTok, OpenId = _gen_accs(Uid, Pwd, ver)
 
-    sfx = ''.join(random.choices(string.ascii_lowercase + string.digits, k=4))
-    tag = GEN_NAME_PREFIX.strip().rstrip("_")   # "REX"
+    tag = GEN_NAME_PREFIX.strip().rstrip("_")
+    sfx_len = max(2, min(4, 12 - len(tag)))
+    sfx = ''.join(random.choices(string.ascii_lowercase + string.digits, k=sfx_len))
     candidates = [
-        f"{tag}_{sfx}",      # REX1e47   direct ye (server accept karta hai)
-        f"{tag}{sfx}",       # REX1e47   (fallback)
-        f"{tag}_{sfx}",        # fallback (proven)
+        f"{tag}{sfx}",
+        f"{tag}_{sfx[:max(1, 11 - len(tag))]}",
     ]
 
     reg_ok = False
