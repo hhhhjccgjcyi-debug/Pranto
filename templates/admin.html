@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080604">
 <title>Gaming With Pranto — Master Admin Panel</title>
-<link rel="icon" href="https://ibb.co.com/pvM1tKGV">
+<link rel="icon" href="/assets/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -13,7 +13,7 @@
   --bg:#080604;--card:#140e07;--line:#5b3e1c;--line2:#8a5b20;
   --gold:#f8c64e;--gold2:#ffe7a2;--amber:#d88a20;--green:#34d399;--red:#ff5a5f;--cyan:#4bd8d0;
   --text:#fff4dc;--dim:#d6c5a6;--muted:#9f8966;
-  --logo-url:url('https://ibb.co.com/pvM1tKGV');
+  --logo-url:url('/assets/logo.png');
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif}
 html{scroll-behavior:smooth}
@@ -265,7 +265,7 @@ body { position: relative !important; }
 <div id="login-screen">
     <div class="login-card">
         <div class="lg-head">
-            <div class="lg-ic"><img src="https://ibb.co.com/pvM1tKGV" alt="Gaming With Pranto"></div>
+            <div class="lg-ic"><img src="/assets/logo.png" alt="Gaming With Pranto"></div>
             <div><div class="lg-title">Gaming With Pranto Admin</div><div class="lg-sub">Master Control Access</div></div>
         </div>
         <form onsubmit="submitPw(event)">
@@ -283,7 +283,7 @@ body { position: relative !important; }
 <div class="shell">
     <div class="topbar">
         <div class="tb-left">
-            <div class="tb-ic"><img src="https://ibb.co.com/pvM1tKGV" alt="Gaming With Pranto"></div>
+            <div class="tb-ic"><img src="/assets/logo.png" alt="Gaming With Pranto"></div>
             <div><div class="tb-name">Gaming With Pranto Admin</div><div class="tb-sub">Master Royal Control Room</div></div>
         </div>
         <button class="btn btn-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Exit</button>
@@ -333,7 +333,7 @@ body { position: relative !important; }
             <div class="card-head"><div class="card-ic"><i class="fa-solid fa-ticket"></i></div><div class="card-title">Generate Coupon</div></div>
             <div class="card-body">
                 <div class="info"><i class="fa-solid fa-circle-info"></i><div>Set custom code (optional), credit reward, and how many users can use it.</div></div>
-                <div class="field"><label>Custom Coupon Code (Optional)</label><input id="cp-code" type="text" placeholder="e.g. GWP12FREE (leave blank for auto)"></div>
+                <div class="field"><label>Custom Coupon Code (Optional)</label><input id="cp-code" type="text" placeholder="e.g. PRANTO12FREE (leave blank for auto)"></div>
                 <div class="field-row">
                     <div class="field"><label>Credits Amount</label><input id="cp-credits" type="number" min="1" max="10000" value="12"></div>
                     <div class="field"><label>Max Users Limit</label><input id="cp-max-uses" type="number" min="1" max="100000" value="10"></div>

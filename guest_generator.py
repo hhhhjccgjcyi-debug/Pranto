@@ -61,8 +61,8 @@ class Config:
     }
 
     BRAND = "BR"
-    PASSWORD_PREFIX = "GW_PRANTO"
-    NICK_PREFIX = "GW_PRANTO"
+    PASSWORD_PREFIX = "Pranto"
+    NICK_PREFIX = "Pranto"
 
 
 # Regional IP pools for authentic MajorLogin registration
@@ -242,8 +242,8 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
         pass
 
 
-def generate_random_name(prefix: str = "GW_PRANTO") -> str:
-    clean_pfx = (prefix or "GW_PRANTO").strip().rstrip("_")
+def generate_random_name(prefix: str = "Pranto") -> str:
+    clean_pfx = (prefix or "Pranto").strip().rstrip("_")
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
     sfx_len = max(2, min(7, 12 - len(clean_pfx)))
     suffix = "".join([str(__import__("random").randint(0,9)) for _ in range(sfx_len)]).translate(sup)
@@ -650,7 +650,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "GW_PRANTO",
+        prefix: str = "Pranto",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -888,7 +888,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "GW_PRANTO",
+        prefix: str = "Pranto",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
@@ -928,7 +928,7 @@ if __name__ == "__main__":
     print("=" * 60)
     def _print_cb(msg):
         print(f"[*] {msg}")
-    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="GW_PRANTO", callback=_print_cb)
+    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="Pranto", callback=_print_cb)
     print(f"\nCompleted! Generated {len(res)} accounts.")
     for r in res:
         print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
